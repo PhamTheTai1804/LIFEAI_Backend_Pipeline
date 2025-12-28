@@ -1,0 +1,18 @@
+name: lifeai
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - rdkit
+  - pip
+  - pip:
+    - fastapi
+    - uvicorn[standard]
+    - sqlalchemy
+    - alembic
+    - pydantic
+    - celery[redis]
+    - redis
+    - pytest
+    - httpx
+    - python-dotenv
