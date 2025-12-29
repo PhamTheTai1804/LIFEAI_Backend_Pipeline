@@ -1,5 +1,5 @@
-from http.client import HTTPException
-from fastapi import APIRouter,Query, Depends, BackgroundTasks
+
+from fastapi import APIRouter,Query, Depends, BackgroundTasks, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from app.models.db import SessionLocal, engine
@@ -91,10 +91,20 @@ def get_results(
 
 
 
+
 @router.get("/runs/{run_id}/trace")
-def get_trace(run_id: int, db: Session = Depends(get_db)):
-    entries = db.query(orm.TraceEntry).filter(orm.TraceEntry.run_id == run_id).order_by(orm.TraceEntry.id.asc()).all()
-    out = []
-    for e in entries:
-        out.append({"actor": e.actor, "action": e.action, "data": e.data})
-    return {"run_id": run_id, "trace": out}
+def get_trace(
+    run_id: int,
+    db: Session = Depends(get_db),
+):
+    entries = (
+        db.query(orm.TraceEntry)
+        .filter(orm.TraceEntry.run_id == run_id)
+        .order_by(orm.TraceEntry.id.asc())
+        .all()
+    )
+
+    events = [e.data for e in entries]
+
+    return {"run_id": run_id, "trace": events}
+
