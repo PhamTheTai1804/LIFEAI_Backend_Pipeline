@@ -2,6 +2,7 @@
 
 A compact, runnable backend implementation of an agentic molecule proposal + screening pipeline. This project demonstrates engineering foundations for iterative molecule design and prioritization using RDKit and a simple agent loop (Planner → Generator → RDKit tooling → Screening → Ranker) while providing an auditable trace of activity.
 
+## 🎥 Video Demo 👉 [Xem video demo trên Google Drive](https://drive.google.com/file/d/1xMt3i5uBV3hGVXryTZKUKe2sXbOzdcF3/view?usp=drive_link)
 
 
 ## ✅ System requirements
